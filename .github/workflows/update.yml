@@ -1,0 +1,49 @@
+name: Ngoc Check Gia AUTO
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 0 * * *'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install -r requirements.txt
+
+      - name: Update prices
+        run: |
+          mkdir -p data
+          test -f data/history.json || echo '{}' > data/history.json
+          python update.py
+
+      - name: Save history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data products.json
+          git diff --cached --quiet || (git commit -m "Daily price update" && git push)
+
+      - name: Prepare website
+        run: |
+          mkdir -p public
+          cp index.html icon.svg products.json public/
+          cp -r data public/
+          touch public/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - uses: actions/deploy-pages@v4
