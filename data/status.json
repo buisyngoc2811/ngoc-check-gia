@@ -1,0 +1,16 @@
+{
+  "day": "2026-12-08",
+  "count": 25,
+  "discovered": 25,
+  "errors": [
+    {
+      "url": "https://fptshop.com.vn/dien-thoai/oppo",
+      "error": "403 Client Error: Forbidden for url: https://fptshop.com.vn/dien-thoai/oppo"
+    },
+    {
+      "url": "https://fptshop.com.vn/dien-thoai/xiaomi",
+      "error": "403 Client Error: Forbidden for url: https://fptshop.com.vn/dien-thoai/xiaomi"
+    }
+  ],
+  "complete": false
+}
